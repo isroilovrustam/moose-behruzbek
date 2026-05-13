@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block contend %}
+    <section class="hero-wrap hero-wrap-2">
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-center justify-content-center">
+                <div class="col-md-9 text-center ftco-animate pt-5">
+                    <h1 class="mb-3 bread">Our Blog</h1>
+                    <p class="breadcrumbs"><span class="mr-2"><a href="index-2.html">Home <i
+                            class="fa fa-chevron-right"></i></a></span> <span>Blog <i
+                            class="fa fa-chevron-right"></i></span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="ftco-section">
+        <div class="container-fluid">
+            <div class="row">
+                {% for i in articles %}
+                    <div class="col-md-6 col-lg-4 blog-wrap blog-wrap-2 px-md-5 ftco-animate">
+                        <a href="{% url 'detail' i.id %}" class="img img-blog w-100 border d-block"
+                           style="background-image: url({{ i.image.url }});">
+                        </a>
+                        <div class="text text-2 py-4 p-0 ftco-animate">
+                            <p class="meta">
+                                <a href="#"><span class="fa fa-calendar mr-2"></span>{{ i.created_date }}</a>
+                                <a href="#"><span class="fa fa-user mr-2"></span>Admin</a>
+                                <a href="#" class="meta-chat"><span
+                                        class="fa fa-comment mr-2"></span> {{ i.comment_set.count }}
+                                </a>
+                            </p>
+                            <h2 class="mb-4"><a href="{% url 'detail' i.id %}">{{ i.title }}</a>
+                            </h2>
+                            {% for i in admin %}
+                                <div class="icon d-flex align-items-center">
+                                    <div class="img" style="background-image: url({{ i.image.url }});"></div>
+                                    <div class="position pl-3">
+                                        <h4 class="mb-0">{{ i.full_name }}</h4>
+                                        <span>{{ i.body }}</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+            <div class="row mt-5">
+                <div class="col text-center">
+                    <div class="block-27">
+                        <ul>
+                            {% if articles.has_previous %}
+                                <li><a href="?page={{ articles.previous_page_number }}">&lt;</a></li>
+                            {% endif %}
+                            {% for i in articles.paginator.page_range %}
+                                {% if articles.number == i %}
+                                    <li class="active"><a href="?page={{ i }}">{{ i }}</a></li>
+                                {% else %}
+                                    <li><a href="?page={{ i }}">{{ i }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+                            {% if articles.has_next %}
+                                <li><a href="?page={{ articles.next_page_number }}">&gt;</a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
